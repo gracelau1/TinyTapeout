@@ -76,8 +76,8 @@ module tt_um_GRACE_GOTTARG (
   // Logo display boundary
   wire logo_pixels =
       cfg_tile || (x < LOGO_WIDTH && y < LOGO_HEIGHT);
-    wire [6:0] rom_x = x[6:0]
-    wire [6:0] rom_y = y[7:1]
+    wire [6:0] rom_x = x[6:0];
+    wire [6:0] rom_y = y[7:1];
   
   // Bitmap ROM
   // Original bitmap: 128 x 128
