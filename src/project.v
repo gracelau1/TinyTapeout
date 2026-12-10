@@ -5,8 +5,8 @@
  */
 `default_nettype none
 
-parameter LOGO_WIDTH = 154;
-parameter LOGO_HEIGHT = 307;
+parameter LOGO_WIDTH = 128;
+parameter LOGO_HEIGHT = 256;
 parameter DISPLAY_WIDTH = 640;
 parameter DISPLAY_HEIGHT = 450;
 
@@ -76,8 +76,8 @@ module tt_um_GRACE_GOTTARG (
   // Logo display boundary
   wire logo_pixels =
       cfg_tile || (x < LOGO_WIDTH && y < LOGO_HEIGHT);
-  wire [6:0] rom_x = (x * 128) / LOGO_WIDTH;
-  wire [6:0] rom_y = (y * 128) / LOGO_HEIGHT;
+    wire [6:0] rom_x = x[6:0]
+    wire [6:0] rom_y = y[7:1]
   
   // Bitmap ROM
   // Original bitmap: 128 x 128
