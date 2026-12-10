@@ -5,8 +5,8 @@
  */
 `default_nettype none
 
-parameter LOGO_WIDTH = 256;
-parameter LOGO_HEIGHT = 256;
+parameter LOGO_WIDTH = 220;
+parameter LOGO_HEIGHT = 224;
 parameter DISPLAY_WIDTH = 640;
 parameter DISPLAY_HEIGHT = 450;
 
@@ -75,12 +75,12 @@ module tt_um_GRACE_GOTTARG (
   // Logo display boundary
   wire logo_pixels =
       cfg_tile || (x < LOGO_WIDTH && y < LOGO_HEIGHT);
-  wire [5:0] rom_x = x[7:2];
-  wire [5:0] rom_y = y[7:2];
+  wire [6:0] rom_x = x[8:2];
+  wire [6:0] rom_y = y[8:2];
   
   // Bitmap ROM
-  // Stored bitmap: 64 x 64
-  // Displayed bitmap: 256 x 256 (4x scale)
+  // Stored bitmap: 55 x 56 (dragon only)
+  // Displayed bitmap: 220 x 224 (4x scale)
   bitmap_rom rom1 (
       .x(rom_x),
       .y(rom_y),
