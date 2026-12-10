@@ -12,7 +12,7 @@ You can also include images in this folder and reference them in the markdown. E
 A red Game of Thrones House Targaryen logo bounces around a 640x480 @ 60 Hz VGA display, like the classic DVD screensaver.
 
 - A VGA sync generator produces HSync, VSync and the pixel coordinates.
-- A 128x128 one-bit bitmap ROM stores the logo. It is scaled to about 154x307 pixels on screen.
+- A 128x128 one-bit bitmap ROM stores the logo. It is scaled to about 64x64 pixels on screen.
 - Once per frame, the logo moves one pixel horizontally and one vertically, and reverses direction when it hits a screen edge.
 - Pixels that are part of the logo are drawn in red, and everything else is black.
 
