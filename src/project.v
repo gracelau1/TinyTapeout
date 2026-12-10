@@ -5,7 +5,7 @@
  */
 `default_nettype none
 
-parameter LOGO_WIDTH = 128;
+parameter LOGO_WIDTH = 256;
 parameter LOGO_HEIGHT = 256;
 parameter DISPLAY_WIDTH = 640;
 parameter DISPLAY_HEIGHT = 450;
@@ -35,7 +35,6 @@ module tt_um_GRACE_GOTTARG (
 
   // Configuration
   wire cfg_tile = ui_in[0];
-  wire cfg_color = ui_in[1];
 
   // TinyVGA PMOD
   assign uo_out = {hsync, B[0], G[0], R[0],
@@ -76,12 +75,12 @@ module tt_um_GRACE_GOTTARG (
   // Logo display boundary
   wire logo_pixels =
       cfg_tile || (x < LOGO_WIDTH && y < LOGO_HEIGHT);
-    wire [6:0] rom_x = x[6:0];
-    wire [6:0] rom_y = y[7:1];
+  wire [5:0] rom_x = x[7:2];
+  wire [5:0] rom_y = y[7:2];
   
   // Bitmap ROM
-  // Original bitmap: 128 x 128
-  // Displayed bitmap: 128 x 256
+  // Stored bitmap: 64 x 64
+  // Displayed bitmap: 256 x 256 (4x scale)
   bitmap_rom rom1 (
       .x(rom_x),
       .y(rom_y),
